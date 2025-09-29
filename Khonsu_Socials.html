@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khonsu Socials — Link in Bio</title>
+  <style>
+    /* ===== Background slideshow (3 gambar, cross-fade bergiliran) ===== */
+    .bg-wrap{position:fixed; inset:0; overflow:hidden; z-index:-2}
+    .bg{
+      position:absolute; inset:0;
+      background-position:center; background-size:cover;
+      filter:brightness(.72);
+      opacity:0;
+      animation:fade 18s infinite;
+    }
+    .bg1{background-image:url('Khonsu_Socials.jpeg'); animation-delay:0s;}
+    .bg2{background-image:url('Crescent-Noir.png');  animation-delay:6s;}
+    .bg3{background-image:url('Cyberpunk-khonsu.png'); animation-delay:12s;}
+
+    /* Cross-fade halus */
+    @keyframes fade{
+      0%   {opacity:0}
+      5%   {opacity:1}
+      25%  {opacity:1}
+      33%  {opacity:0}
+      100% {opacity:0}
+    }
+
+    /* Overlay gelap supaya teks kebaca */
+    .overlay{
+      position:fixed; inset:0; z-index:-1;
+      background:
+        radial-gradient(1200px 800px at 80% -10%, rgba(17,17,30,.45), transparent 55%),
+        rgba(0,0,0,.35);
+    }
+
+    /* ===== Container & header ===== */
+    body{margin:0; font-family:Arial, sans-serif; color:#fff}
+    .container{
+      max-width:420px; margin:8vh auto; padding:24px; border-radius:16px;
+      background:rgba(0,0,0,.55); box-shadow:0 8px 24px rgba(0,0,0,.6); text-align:center
+    }
+    .moon{
+      width:62px;height:62px;margin:0 auto 14px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%,#fff,#8f7bff);
+      box-shadow:0 0 22px #b6a7ff; animation:pulse 3s infinite
+    }
+    @keyframes pulse{0%{transform:scale(1);box-shadow:0 0 10px #b6a7ff}
+      50%{transform:scale(1.06);box-shadow:0 0 30px #b6a7ff}
+      100%{transform:scale(1);box-shadow:0 0 10px #b6a7ff}}
+    .logo{font-size:24px;font-weight:700;margin:6px 0}
+    .subtitle{color:#cfd2de;font-size:13px;margin:0 0 14px}
+
+    /* ===== Buttons + terminal pattern (CSS-only) ===== */
+    .btn{
+      position:relative;display:flex;align-items:center;gap:12px;width:100%;
+      padding:14px 16px;margin:12px 0;border-radius:14px;text-decoration:none;color:#fff;
+      background:#121222;border:1px solid rgba(255,255,255,.08);overflow:hidden;
+      transition:transform .2s, box-shadow .2s, border-color .2s
+    }
+    .btn::before{
+      content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+      background:
+        repeating-linear-gradient(to right, rgba(255,255,255,.05) 0 1px, transparent 1px 20px),
+        repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 20px)
+    }
+    .btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.14)}
+    .icon{width:22px;height:22px;object-fit:contain}
+    .label{flex:1;font-weight:700;text-align:left}
+
+    .btn-primary{background:linear-gradient(135deg,#ffe08a,#ff9b62);color:#000}
+    .btn-primary:hover{box-shadow:0 12px 28px rgba(255,155,98,.35)}
+    .btn--wa:hover{box-shadow:0 0 20px rgba(45,183,66,.45)}
+    .btn--tiktok:hover{box-shadow:0 0 20px rgba(0,255,255,.35)}
+    .btn--instagram:hover{box-shadow:0 0 20px rgba(255,0,150,.35)}
+    .btn--facebook:hover{box-shadow:0 0 20px rgba(66,103,178,.35)}
+
+    /* ===== Footer glowing aesthetic ===== */
+    .footer {
+      margin-top: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow:
+        0 0 5px rgba(182,167,255,.9),
+        0 0 10px rgba(182,167,255,.7),
+        0 0 20px rgba(182,167,255,.6);
+      animation: glowFooter 3s ease-in-out infinite;
+    }
+    @keyframes glowFooter {
+      0%, 100% {
+        text-shadow:
+          0 0 5px rgba(182,167,255,.9),
+          0 0 10px rgba(182,167,255,.7),
+          0 0 20px rgba(182,167,255,.6);
+        color: #fff;
+      }
+      50% {
+        text-shadow:
+          0 0 10px rgba(255,255,255,1),
+          0 0 20px rgba(182,167,255,.9),
+          0 0 30px rgba(182,167,255,.8);
+        color: #eae7ff;
+      }
+    }
+
+    /* Floating music */
+    #music-btn{
+      position:fixed;right:20px;bottom:20px;z-index:5;background:linear-gradient(135deg,#ff70a6,#ff477e);
+      color:#fff;border:0;border-radius:50px;padding:14px 18px;font-weight:700;cursor:pointer;
+      box-shadow:0 0 12px rgba(255,71,126,.7);animation:pulseMusic 2s infinite
+    }
+    @keyframes pulseMusic{0%{transform:scale(1);box-shadow:0 0 10px rgba(255,71,126,.6)}
+      50%{transform:scale(1.05);box-shadow:0 0 25px rgba(255,71,126,.85)}
+      100%{transform:scale(1);box-shadow:0 0 10px rgba(255,71,126,.6)}}
+  </style>
+</head>
+<body>
+  <!-- Background slideshow layers -->
+  <div class="bg-wrap">
+    <div class="bg bg1"></div>
+    <div class="bg bg2"></div>
+    <div class="bg bg3"></div>
+  </div>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <div class="moon"></div>
+    <div class="logo">Khonsu Socials</div>
+    <p class="subtitle">Growth partner sosmed • Cepat • Aman • Bergaransi</p>
+
+    <!-- WA -->
+    <a class="btn btn-primary btn--wa" href="https://wa.me/6281314604337?text=Mau%20order%20kebutuhan%20sosial%20media%20dong%20MR.K" target="_blank" rel="noopener">
+      <img class="icon" src="whatsapp.png" alt="WhatsApp"/>
+      <span class="label">Order via WhatsApp</span>
+    </a>
+
+    <!-- TikTok -->
+    <a class="btn btn--tiktok" href="https://tiktok.com/@khonsu.socials" target="_blank" rel="noopener">
+      <img class="icon" src="tiktok.png" alt="TikTok"/>
+      <span class="label">TikTok</span>
+    </a>
+
+    <!-- Instagram -->
+    <a class="btn btn--instagram" href="https://instagram.com/khonsu_socials" target="_blank" rel="noopener">
+      <img class="icon" src="instagram.png" alt="Instagram"/>
+      <span class="label">Instagram</span>
+    </a>
+
+    <!-- Facebook / Marketplace -->
+    <a class="btn btn--facebook" href="https://www.facebook.com/marketplace" target="_blank" rel="noopener">
+      <img class="icon" src="facebook.png" alt="Facebook"/>
+      <span class="label">Facebook Marketplace</span>
+    </a>
+
+    <!-- Testimoni (ikon default bintang) -->
+    <a class="btn" href="https://instagram.com/khonsu_socials" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">⭐</span>
+      <span class="label">Lihat Testimoni</span>
+    </a>
+
+    <!-- Footer -->
+    <div class="footer">© 2025 Zazouim El Amun</div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bg-music" loop>
+    <source src="montagem.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-btn">🎵 Putar Musik</button>
+
+  <script>
+    // tombol musik
+    const btn = document.getElementById('music-btn');
+    const music = document.getElementById('bg-music');
+    let playing = false;
+    btn.addEventListener('click', () => {
+      if (!playing) {
+        music.play();
+        btn.textContent = '🔇 Stop Musik';
+        btn.style.background='linear-gradient(135deg,#888,#555)';
+      } else {
+        music.pause();
+        btn.textContent='🎵 Putar Musik';
+        btn.style.background='linear-gradient(135deg,#ff70a6,#ff477e)';
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>
